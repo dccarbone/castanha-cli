@@ -90,6 +90,16 @@ MCP `get_my_benefit_balances` JSON shape (fictional):
 
 Requires Python 3.10+.
 
+One-liner:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash
+# with the optional MCP extra:
+curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash -s -- --mcp
+```
+
+It clones the repo to `~/.local/share/castanha-cli` (override with `CASTANHA_HOME`). Re-running updates it. From a local checkout:
+
 ```bash
 ./install.sh          # creates .venv, installs castanha, links it to ~/.local/bin
 ./install.sh --mcp    # same, plus the optional Playwright extra for `castanha mcp setup`

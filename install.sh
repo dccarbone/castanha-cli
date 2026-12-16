@@ -1,9 +1,26 @@
 #!/usr/bin/env bash
 # Installs castanha into a local venv and links it to ~/.local/bin/castanha.
 # Usage: ./install.sh [--mcp]   (--mcp also installs the optional Playwright extra)
+# One-liner: curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash
+#            curl -fsSL .../install.sh | bash -s -- --mcp
 set -euo pipefail
 
-cd "$(dirname "$0")"
+REPO_URL="https://github.com/dccarbone/castanha-cli.git"
+SRC_DIR="${CASTANHA_HOME:-$HOME/.local/share/castanha-cli}"
+
+# When piped from curl there is no local checkout: clone (or update) one.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)"
+if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/pyproject.toml" && -f "$SCRIPT_DIR/castanha_cli.py" ]]; then
+  cd "$SCRIPT_DIR"
+else
+  command -v git >/dev/null || { echo "git not found" >&2; exit 1; }
+  if [[ -d "$SRC_DIR/.git" ]]; then
+    git -C "$SRC_DIR" pull --ff-only --quiet
+  else
+    git clone --quiet "$REPO_URL" "$SRC_DIR"
+  fi
+  cd "$SRC_DIR"
+fi
 
 BIN_DIR="${CASTANHA_BIN_DIR:-$HOME/.local/bin}"
 EXTRA=""

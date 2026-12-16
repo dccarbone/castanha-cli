@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Castranha: personal-account CLI for the Caju employee app.
+"""Castanha: personal-account CLI for the Caju employee app.
 
 Uses the public OAuth/OIDC browser flow for login and the mobile-bff API for
 statements. It is intended only for the account owner's own data.
@@ -52,8 +52,8 @@ MCP_ENDPOINT = MCP_BASE + "/mcp"
 MCP_PROTOCOL = "2025-06-18"
 
 LEGACY_STATE_DIR = Path.home() / ".local/state/caju"
-_ENV_STATE_DIR = os.environ.get("CASTRANHA_STATE_DIR")
-STATE_DIR = Path(_ENV_STATE_DIR) if _ENV_STATE_DIR else Path.home() / ".local/state/castranha"
+_ENV_STATE_DIR = os.environ.get("CASTANHA_STATE_DIR")
+STATE_DIR = Path(_ENV_STATE_DIR) if _ENV_STATE_DIR else Path.home() / ".local/state/castanha"
 if not _ENV_STATE_DIR and not STATE_DIR.exists() and LEGACY_STATE_DIR.exists():
     # Migrate state from the previous caju-cli name so the saved login stays valid.
     try:
@@ -66,7 +66,7 @@ TOKENS_FILE = STATE_DIR / "tokens.json"
 AUTH_FILE = STATE_DIR / "auth.json"
 REDIRECT_FILE = STATE_DIR / "redirect.txt"
 MCP_COOKIES_FILE = STATE_DIR / "mcp-cookies.json"
-CALLBACK_APP = STATE_DIR / "CastranhaCallback.app"
+CALLBACK_APP = STATE_DIR / "CastanhaCallback.app"
 LSREGISTER = (
     "/System/Library/Frameworks/CoreServices.framework/Frameworks/"
     "LaunchServices.framework/Support/lsregister"
@@ -275,11 +275,11 @@ def ensure_callback_app():
             Path(script_path).unlink(missing_ok=True)
         plist_path = CALLBACK_APP / "Contents" / "Info.plist"
         plist = plistlib.loads(plist_path.read_bytes())
-        plist["CFBundleIdentifier"] = "local.castranha.cli.callback"
-        plist["CFBundleName"] = "CastranhaCallback"
+        plist["CFBundleIdentifier"] = "local.castanha.cli.callback"
+        plist["CFBundleName"] = "CastanhaCallback"
         plist["LSUIElement"] = True
         plist["CFBundleURLTypes"] = [{
-            "CFBundleURLName": "local.castranha.cli.callback",
+            "CFBundleURLName": "local.castanha.cli.callback",
             "CFBundleURLSchemes": ["com.caju.app"],
         }]
         plist_path.write_bytes(plistlib.dumps(plist))
@@ -297,7 +297,7 @@ def ensure_callback_app():
                     if not m:
                         continue
                     old_path = m.group(1)
-                    if old_path.endswith(("/CajuCallback.app", "/PitangaCallback.app", "/CastranhaCallback.app")) and old_path != current:
+                    if old_path.endswith(("/CajuCallback.app", "/PitangaCallback.app", "/CastanhaCallback.app")) and old_path != current:
                         subprocess.run([LSREGISTER, "-u", old_path], check=False,
                                        capture_output=True)
             except Exception:
@@ -553,12 +553,12 @@ CSV_FIELDS = [
 
 
 def cmd_statements(args):
-    employee_id = args.employee_id or os.environ.get("CASTRANHA_EMPLOYEE_ID")
+    employee_id = args.employee_id or os.environ.get("CASTANHA_EMPLOYEE_ID")
     if not employee_id:
         ids = employee_ids_from_token()
         employee_id = ids[0] if ids else None
     if not employee_id:
-        sys.exit("No employee id found. Pass --employee-id or set CASTRANHA_EMPLOYEE_ID.")
+        sys.exit("No employee id found. Pass --employee-id or set CASTANHA_EMPLOYEE_ID.")
 
     if args.item_id:
         path = STATEMENT_ITEM_PATH.format(employee_id=employee_id, item_id=args.item_id)
@@ -726,7 +726,7 @@ def mcp_initialize():
         "params": {
             "protocolVersion": MCP_PROTOCOL,
             "capabilities": {},
-            "clientInfo": {"name": "castranha-cli", "version": VERSION},
+            "clientInfo": {"name": "castanha-cli", "version": VERSION},
         },
     })
     if r.status_code != 200:
@@ -758,7 +758,7 @@ def cmd_mcp_setup(args):
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        sys.exit("Missing optional dependency: pip install playwright  (or pip install 'castranha-cli[mcp]')")
+        sys.exit("Missing optional dependency: pip install playwright  (or pip install 'castanha-cli[mcp]')")
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=args.channel, headless=False,
                                     args=["--disable-blink-features=AutomationControlled"])
@@ -859,7 +859,7 @@ def cmd_mcp_call(args):
 
 
 def build_parser():
-    p = argparse.ArgumentParser(prog="castranha", description="Castranha: own-account CLI for the Caju employee app")
+    p = argparse.ArgumentParser(prog="castanha", description="Castanha: own-account CLI for the Caju employee app")
     p.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     sub = p.add_subparsers(dest="command", required=True)
 
@@ -893,7 +893,7 @@ def build_parser():
     api.set_defaults(func=cmd_api)
 
     st = sub.add_parser("statements", help="fetch benefit statement (paginated)")
-    st.add_argument("--employee-id", help="defaults to CASTRANHA_EMPLOYEE_ID or the token claim")
+    st.add_argument("--employee-id", help="defaults to CASTANHA_EMPLOYEE_ID or the token claim")
     st.add_argument("--item-id", help="fetch one statement item")
     st.add_argument("--from", dest="from_date", help="start_date YYYY-MM-DD (default: 365 days ago)")
     st.add_argument("--to", dest="to_date", help="end_date YYYY-MM-DD (default: today)")

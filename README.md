@@ -1,6 +1,6 @@
-# castranha-cli
+# castanha-cli
 
-Castranha is a personal CLI for the Caju employee app. It logs in through the OAuth/OIDC browser flow and downloads the account owner's own benefit statement as JSON and CSV.
+Castanha is a personal CLI for the Caju employee app. It logs in through the OAuth/OIDC browser flow and downloads the account owner's own benefit statement as JSON and CSV.
 
 Tested against Caju Android app **3.11.23** (`com.caju.employeeApp`, versionCode `1797009798`). Endpoints can change in newer app releases.
 
@@ -14,7 +14,7 @@ The Caju employee app does not provide a native way to export the benefit statem
 - **Use at your own risk.** This software is provided "as is", without warranty of any kind. The author is not liable for any account block, rate limit, data loss, financial loss, or other damage caused by using this software.
 - **No affiliation.** This is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Caju. Caju is a trademark of its respective owner (Empresa Brasileira de Benefícios e Pagamentos Ltda.).
 - **Your responsibility.** You are responsible for using the software in compliance with Caju's terms of use and applicable law. Endpoints, tokens, and policies can change or be blocked without notice.
-- **Local secrets.** Tokens, cookies, and statements stay on your machine under `~/.local/state/castranha/` and are never sent anywhere except to Caju's own services.
+- **Local secrets.** Tokens, cookies, and statements stay on your machine under `~/.local/state/castanha/` and are never sent anywhere except to Caju's own services.
 
 Licensed under the MIT License.
 
@@ -93,60 +93,60 @@ Requires Python 3.10+.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install .
-.venv/bin/castranha login
+.venv/bin/castanha login
 ```
 
-Add `.venv/bin` to `PATH` or call `.venv/bin/castranha` directly.
+Add `.venv/bin` to `PATH` or call `.venv/bin/castanha` directly.
 
 ## Login
 
 ```bash
-castranha login
+castanha login
 ```
 
 - Opens the Caju login page in Safari (macOS default). Use `--browser chrome` or `--browser default` to change it.
 - Complete CPF, password and OTP/SMS in the browser.
-- On macOS, the CLI registers a small local URL handler (`CastranhaCallback.app`) for `com.caju.app://` so it captures the final redirect and exchanges the code for tokens automatically.
-- If auto-capture is not available (other OS or blocked handler), use `castranha login --paste` or `--no-open` and paste the final `com.caju.app://...` URL.
-- Tokens are stored with mode 600 in `~/.local/state/castranha/tokens.json`. Override with `CASTRANHA_STATE_DIR`.
+- On macOS, the CLI registers a small local URL handler (`CastanhaCallback.app`) for `com.caju.app://` so it captures the final redirect and exchanges the code for tokens automatically.
+- If auto-capture is not available (other OS or blocked handler), use `castanha login --paste` or `--no-open` and paste the final `com.caju.app://...` URL.
+- Tokens are stored with mode 600 in `~/.local/state/castanha/tokens.json`. Override with `CASTANHA_STATE_DIR`.
 
 The access token lasts 5 minutes and is refreshed automatically from the saved refresh token.
 
 ## Commands
 
 ```bash
-castranha status                      # session metadata (never prints tokens)
-castranha refresh                     # refresh the access token
-castranha logout                      # delete saved tokens
-castranha whoami                      # OIDC userinfo
-castranha me                          # employee profile endpoint
-castranha statements                  # last 365 days, paginated, JSON to stdout
-castranha statements --from 2026-01-01 --to 2026-12-31 --out statement.json --csv statement.csv
-castranha statements --employee-id <uuid> --from 2025-12-16 --to 2026-12-16 --limit 100 --order DESC
-castranha api GET /v1/me --base api   # raw authenticated request (bases: bff, core, api)
-castranha config                      # endpoints and settings
+castanha status                      # session metadata (never prints tokens)
+castanha refresh                     # refresh the access token
+castanha logout                      # delete saved tokens
+castanha whoami                      # OIDC userinfo
+castanha me                          # employee profile endpoint
+castanha statements                  # last 365 days, paginated, JSON to stdout
+castanha statements --from 2026-01-01 --to 2026-12-31 --out statement.json --csv statement.csv
+castanha statements --employee-id <uuid> --from 2025-12-16 --to 2026-12-16 --limit 100 --order DESC
+castanha api GET /v1/me --base api   # raw authenticated request (bases: bff, core, api)
+castanha config                      # endpoints and settings
 
 # MCP server (mcp.caju.com.br)
-castranha mcp setup                   # capture edge WAF cookies from a real Chrome window
-castranha mcp tools                   # list tools
-castranha mcp call get_my_benefit_balances
-castranha mcp call list_my_transactions --arg start_date=2026-12-01 --arg end_date=2026-12-15 --arg limit=20
+castanha mcp setup                   # capture edge WAF cookies from a real Chrome window
+castanha mcp tools                   # list tools
+castanha mcp call get_my_benefit_balances
+castanha mcp call list_my_transactions --arg start_date=2026-12-01 --arg end_date=2026-12-15 --arg limit=20
 ```
 
-`castranha mcp setup` needs the optional Playwright package (the system Chrome is used; no browser download):
+`castanha mcp setup` needs the optional Playwright package (the system Chrome is used; no browser download):
 
 ```bash
 .venv/bin/pip install '.[mcp]'
-castranha mcp setup
+castanha mcp setup
 ```
 
-The MCP endpoint sits behind the same edge WAF (Imperva). The saved cookies come from one real Chrome window and expire, so re-run `castranha mcp setup` if a request is blocked. Tools that can change account data (for example card block/cancel, balance transfer, address update) require `--yes`.
+The MCP endpoint sits behind the same edge WAF (Imperva). The saved cookies come from one real Chrome window and expire, so re-run `castanha mcp setup` if a request is blocked. Tools that can change account data (for example card block/cancel, balance transfer, address update) require `--yes`.
 
-`statements` resolves the employee id from the access token claim. Use `--employee-id` or `CASTRANHA_EMPLOYEE_ID` to override it. Output files are written with mode 600.
+`statements` resolves the employee id from the access token claim. Use `--employee-id` or `CASTANHA_EMPLOYEE_ID` to override it. Output files are written with mode 600.
 
 ## MCP tools
 
-The Caju MCP server (`https://mcp.caju.com.br/mcp`) exposes 30 tools. `castranha mcp tools` lists them with their parameters. Run any tool with `castranha mcp call <tool> --arg key=value`; use `--arg` once per parameter, or pass `--args-json` with a JSON object. Parameters marked with `*` are required.
+The Caju MCP server (`https://mcp.caju.com.br/mcp`) exposes 30 tools. `castanha mcp tools` lists them with their parameters. Run any tool with `castanha mcp call <tool> --arg key=value`; use `--arg` once per parameter, or pass `--args-json` with a JSON object. Parameters marked with `*` are required.
 
 Access column: **ro** reads data only, **rw** changes account data and needs `--yes`, **rw!** changes data and cannot be undone.
 

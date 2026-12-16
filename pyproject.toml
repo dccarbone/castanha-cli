@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "castranha-cli"
+name = "castanha-cli"
 version = "0.1.0"
 description = "Personal CLI for Caju account login, benefit statements and MCP tools"
 readme = "README.md"
@@ -15,7 +15,7 @@ dependencies = ["curl_cffi>=0.7"]
 mcp = ["playwright>=1.40"]
 
 [project.scripts]
-castranha = "castranha_cli:main"
+castanha = "castanha_cli:main"
 
 [tool.setuptools]
-py-modules = ["castranha_cli"]
+py-modules = ["castanha_cli"]

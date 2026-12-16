@@ -91,12 +91,12 @@ MCP `get_my_benefit_balances` JSON shape (fictional):
 Requires Python 3.10+.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install .
-.venv/bin/castanha login
+./install.sh          # creates .venv, installs castanha, links it to ~/.local/bin
+./install.sh --mcp    # same, plus the optional Playwright extra for `castanha mcp setup`
+castanha login
 ```
 
-Add `.venv/bin` to `PATH` or call `.venv/bin/castanha` directly.
+Make sure `~/.local/bin` is on your `PATH`. The script also migrates state from the old `~/.local/state/pitanga` if it exists.
 
 ## Login
 

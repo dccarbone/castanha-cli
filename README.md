@@ -6,25 +6,35 @@ Tested against Caju Android app **3.11.23** (`com.caju.employeeApp`, versionCode
 
 ## Install
 
-Requires Python 3.10+.
-
-One-liner:
+Requires Python 3.10+ and git.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash
-# with the optional MCP extra:
+```
+
+With the optional MCP extra (Playwright, used by `castanha mcp setup`):
+
+```bash
 curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash -s -- --mcp
 ```
 
-It clones the repo to `~/.local/share/castanha-cli` (override with `CASTANHA_HOME`). Re-running updates it. From a local checkout:
+Then log in:
 
 ```bash
-./install.sh          # creates .venv, installs castanha, links it to ~/.local/bin
-./install.sh --mcp    # same, plus the optional Playwright extra for `castanha mcp setup`
 castanha login
 ```
 
-Make sure `~/.local/bin` is on your `PATH`. The script also migrates state from the old `~/.local/state/pitanga` if it exists.
+The installer clones the repo to `~/.local/share/castanha-cli` (override with `CASTANHA_HOME`), links `castanha` into `~/.local/bin` (make sure it is on your `PATH`), and migrates state from the old `~/.local/state/pitanga` if it exists. Re-running it updates the install.
+
+From a local checkout instead:
+
+```bash
+./install.sh
+```
+
+```bash
+./install.sh --mcp
+```
 
 ## Motivation
 

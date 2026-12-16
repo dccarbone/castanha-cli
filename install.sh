@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Installs castanha into a local venv and links it to ~/.local/bin/castanha.
 # Usage: ./install.sh [--mcp]   (--mcp also installs the optional Playwright extra)
+#        ./install.sh --uninstall [--purge]   (--purge also deletes tokens/cookies/statements)
 # One-liner: curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash
 #            curl -fsSL .../install.sh | bash -s -- --mcp
 set -euo pipefail
@@ -36,13 +37,59 @@ run() {
 }
 
 EXTRA=""
+UNINSTALL=0
+PURGE=0
 for arg in "$@"; do
   case "$arg" in
     --mcp) EXTRA="[mcp]" ;;
-    -h|--help) sed -n 2,5p "$0" 2>/dev/null || true; exit 0 ;;
+    --uninstall) UNINSTALL=1 ;;
+    --purge) PURGE=1 ;;
+    -h|--help) sed -n 2,6p "$0" 2>/dev/null || true; exit 0 ;;
     *) die "Unknown option: $arg" ;;
   esac
 done
+
+if [[ $UNINSTALL -eq 1 ]]; then
+  TOTAL=3
+  printf '\n%sCastanha uninstaller%s\n\n' "$B" "$N"
+
+  step "Removing the castanha command"
+  LINK="$BIN_DIR/castanha"
+  if [[ -L "$LINK" ]]; then
+    rm -f "$LINK"
+    ok "Removed $LINK"
+  else
+    ok "Nothing to remove at $LINK"
+  fi
+
+  step "Removing the installed files"
+  if [[ -d "$SRC_DIR" ]]; then
+    rm -rf "$SRC_DIR"
+    ok "Removed $SRC_DIR"
+  else
+    ok "No install found at $SRC_DIR"
+  fi
+  info "A local checkout (if you cloned it yourself) is left untouched."
+
+  step "Local data (tokens, cookies, statements)"
+  if [[ $PURGE -eq 1 ]]; then
+    CB="$NEW_STATE/CastanhaCallback.app"
+    LSREG="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+    [[ -d "$CB" && -x "$LSREG" ]] && "$LSREG" -u "$CB" >/dev/null 2>&1 || true
+    if [[ -d "$NEW_STATE" ]]; then
+      rm -rf "$NEW_STATE"
+      ok "Deleted $NEW_STATE"
+    else
+      ok "No data found"
+    fi
+  else
+    ok "Kept $NEW_STATE"
+    info "Delete it too with: --uninstall --purge"
+  fi
+
+  printf '\n%s✓ Done!%s castanha is uninstalled.\n\n' "$G$B" "$N"
+  exit 0
+fi
 
 printf '\n%sCastanha installer%s%s\n\n' "$B" "${EXTRA:+ (with MCP extra)}" "$N"
 

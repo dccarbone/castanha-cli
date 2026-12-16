@@ -36,6 +36,18 @@ From a local checkout instead:
 ./install.sh --mcp
 ```
 
+## Uninstall
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash -s -- --uninstall
+```
+
+This removes the `castanha` command and the files in `~/.local/share/castanha-cli`, but keeps your login data. To also delete tokens, cookies and statements in `~/.local/state/castanha`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash -s -- --uninstall --purge
+```
+
 ## Motivation
 
 The Caju employee app does not provide a native way to export the benefit statement. This project was created for personal use by the account owner to export their own statement (JSON/CSV) and to read their own balances and transactions through the Caju MCP server.

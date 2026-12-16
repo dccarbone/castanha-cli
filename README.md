@@ -1,5 +1,7 @@
 # castanha-cli
-
+<p align="center">
+<img width="256" height="256" alt="pandeiros" src="https://github.com/user-attachments/assets/a19f23c6-47b2-4f2c-8efe-51ff2edbdf4b" />
+</p>
 Castanha is a personal CLI for the Caju employee app. It logs in through the OAuth/OIDC browser flow and downloads the account owner's own benefit statement as JSON and CSV.
 
 Tested against Caju Android app **3.11.23** (`com.caju.employeeApp`, versionCode `1797009798`). Endpoints can change in newer app releases.

@@ -4,6 +4,28 @@ Castanha is a personal CLI for the Caju employee app. It logs in through the OAu
 
 Tested against Caju Android app **3.11.23** (`com.caju.employeeApp`, versionCode `1797009798`). Endpoints can change in newer app releases.
 
+## Install
+
+Requires Python 3.10+.
+
+One-liner:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash
+# with the optional MCP extra:
+curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash -s -- --mcp
+```
+
+It clones the repo to `~/.local/share/castanha-cli` (override with `CASTANHA_HOME`). Re-running updates it. From a local checkout:
+
+```bash
+./install.sh          # creates .venv, installs castanha, links it to ~/.local/bin
+./install.sh --mcp    # same, plus the optional Playwright extra for `castanha mcp setup`
+castanha login
+```
+
+Make sure `~/.local/bin` is on your `PATH`. The script also migrates state from the old `~/.local/state/pitanga` if it exists.
+
 ## Motivation
 
 The Caju employee app does not provide a native way to export the benefit statement. This project was created for personal use by the account owner to export their own statement (JSON/CSV) and to read their own balances and transactions through the Caju MCP server.
@@ -85,28 +107,6 @@ MCP `get_my_benefit_balances` JSON shape (fictional):
   "canTransfer": false
 }
 ```
-
-## Install
-
-Requires Python 3.10+.
-
-One-liner:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash
-# with the optional MCP extra:
-curl -fsSL https://raw.githubusercontent.com/dccarbone/castanha-cli/main/install.sh | bash -s -- --mcp
-```
-
-It clones the repo to `~/.local/share/castanha-cli` (override with `CASTANHA_HOME`). Re-running updates it. From a local checkout:
-
-```bash
-./install.sh          # creates .venv, installs castanha, links it to ~/.local/bin
-./install.sh --mcp    # same, plus the optional Playwright extra for `castanha mcp setup`
-castanha login
-```
-
-Make sure `~/.local/bin` is on your `PATH`. The script also migrates state from the old `~/.local/state/pitanga` if it exists.
 
 ## Login
 

@@ -1,0 +1,15 @@
+{
+  "categories": [
+    {
+      "categoryId": "FOOD_AID",
+      "categoryName": "Auxílio Alimentação",
+      "balance": 42150,
+      "transferableBalance": 0,
+      "eligibleForTransfer": false,
+      "permittedDestinations": []
+    }
+  ],
+  "canTransfer": false,
+  "transferNotice": null,
+  "suggestions": []
+}

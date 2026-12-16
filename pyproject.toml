@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pitanga-cli"
+version = "0.1.0"
+description = "Personal CLI for Caju account login, benefit statements and MCP tools"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["curl_cffi>=0.7"]
+
+[project.optional-dependencies]
+mcp = ["playwright>=1.40"]
+
+[project.scripts]
+pitanga = "pitanga_cli:main"
+
+[tool.setuptools]
+py-modules = ["pitanga_cli"]
